@@ -35,6 +35,11 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get('/metrics', async (req, res) => {
+  res.set('Content-Type', regg.contentType);
+  res.end(await regg.metrics());
+});
+
 //! статические файлы для изображений товаров из assets/images
 app.use('/assets/images', express.static(join(__dirname, '../src/assets/images')));
 
